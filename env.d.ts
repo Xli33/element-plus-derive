@@ -10,3 +10,6 @@ declare module '../public/locale/*' {
 }
 
 declare type nullish = undefined | null
+
+declare const __APP_VER__: string
+// declare const __GIT_COMMIT__: string

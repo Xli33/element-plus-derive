@@ -45,7 +45,7 @@
     "prepare": "husky",
     "release": "commit-and-tag-version",
     "dev": "vite",
-    "prebuild": "node -e \"fs.rm('dist',{recursive:true},err=>{console.log(err)})\"",
+    "prebuild": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
     "build": "run-p type-check \"build-only {@}\" --",
     "postbuild": "node postBuild.js",
     "preview": "vite preview",
@@ -53,12 +53,17 @@
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "check-auth": "npm whoami --registry=https://registry.npmjs.org",
-    "prepublishOnly": "npm run check-auth && npm run build && npm run release",
+    "prepublishOnly": "npm run check-auth && npm run release",
     "republish": "npm run build && npm publish --ignore-scripts",
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache --cache-location node_modules/.cache/eslint/",
     "format": "prettier --write --experimental-cli src/"
+  },
+  "commit-and-tag-version": {
+    "scripts": {
+      "postbump": "npm run build || (git checkout package.json && exit 1)"
+    }
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org"

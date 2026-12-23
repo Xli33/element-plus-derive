@@ -7,6 +7,7 @@ import {
   unlinkSync,
   mkdirSync
 } from 'node:fs'
+// import { execSync } from 'node:child_process'
 // import { resolve } from 'node:path'
 
 import { build, defineConfig } from 'vite'
@@ -15,9 +16,19 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import dts from 'unplugin-dts/vite'
 
+const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'))
+// let commitHash = ''
+// try {
+//   commitHash = execSync('git rev-parse --short HEAD').toString().trim()
+// } catch {}
+
 // https://vite.dev/config/
 export default defineConfig(({ command }) => {
   const sameOption = {
+    define: {
+      __APP_VER__: JSON.stringify(pkg.version)
+      // __GIT_COMMIT__: JSON.stringify(commitHash)
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url))
@@ -112,6 +123,7 @@ export default defineConfig(({ command }) => {
         // cleanVueFileName: true,
         // insertTypesEntry: false,
         include: [
+          'env.d.ts',
           'src/index.ts',
           'src/type.ts',
           'src/components/*.{vue,ts}',

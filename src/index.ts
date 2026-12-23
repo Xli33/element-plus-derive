@@ -60,6 +60,9 @@ export default {
 
 export * from './components'
 
+export const ver: string = __APP_VER__
+// export const cid: string = __GIT_COMMIT__
+
 export {
   // vue指令
   vElSelect
